@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Функція з return (BMI)</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      p {
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+      function calculateBMI(weight, height) {
+        let bmi = weight / (height * height);
+        // Повертаємо результат обчислень
+        return bmi;
+      }
+
+      // --- Звертання до функції та отримання результату ---
+
+      document.write("<h2>Розрахунок індексу маси тіла (BMI)</h2>");
+
+      // Викликаємо функцію і зберігаємо те, що вона повернула, у змінну 'bmi1'
+      let bmi1 = calculateBMI(63, 1.73);
+      // .toFixed(2) - це метод числа, який залишає 2 знаки після коми
+      document.write(
+        "<p>BMI для 63кг та 1.73м = <strong>" +
+          bmi1.toFixed(2) +
+          "</strong></p>"
+      );
+
+      let myWeight = 85;
+      let myHeight = 1.8;
+
+      // Викликаємо функцію з іншими аргументами
+      let bmi2 = calculateBMI(myWeight, myHeight);
+      document.write(
+        "<p>BMI для " +
+          myWeight +
+          "кг та " +
+          myHeight +
+          "м = <strong>" +
+          bmi2.toFixed(2) +
+          "</strong></p>"
+      );
+    </script>
+  </body>
+</html>

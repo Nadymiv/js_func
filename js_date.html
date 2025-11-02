@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Обчислення прожитих днів</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        text-align: center;
+      }
+      h2 {
+        color: #333;
+      }
+      p {
+        font-size: 1.5em;
+        color: #005a9c;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      // 1. Отримуємо дані від користувача
+      alert("Зараз ми обчислимо, скільки днів ви вже прожили!");
+      let year = parseInt(
+        prompt("Введіть рік вашого народження (напр., 1990):", "1990")
+      );
+      let month = parseInt(
+        prompt("Введіть місяць вашого народження (1-12):", "1")
+      );
+      let day = parseInt(prompt("Введіть день вашого народження (1-31):", "1"));
+
+      // 2. Створюємо об'єкт Date для сьогоднішньої дати
+      let today = new Date();
+
+      // 3. Створюємо об'єкт Date для дати народження
+      //    Зверніть увагу: місяці в JS рахуються з 0 (0 = січень, 11 = грудень)
+      //    Тому віднімаємо 1 від введеного користувачем місяця.
+      let birthDate = new Date(year, month - 1, day);
+
+      // 4. Обчислюємо різницю в мілісекундах
+      //    .getTime() повертає кількість мс з 1 січня 1970
+      let timeDifferenceMs = today.getTime() - birthDate.getTime();
+
+      // 5. Константа: мілісекунд в одному дні
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      // 6. Переводимо різницю з мілісекунд у дні
+      //    Math.floor() округлює до найближчого меншого цілого
+      let daysLived = Math.floor(timeDifferenceMs / msPerDay);
+
+      // 7. Виводимо результат
+      let str = "Ви прожили " + daysLived + " повних днів. \nВітаємо!";
+
+      console.log(str);
+      alert(str);
+
+      document.write(
+        "<h2>Ваша дата народження: " + birthDate.toLocaleDateString() + "</h2>"
+      );
+      document.write("<p>Ви прожили " + daysLived + " повних днів!</p>");
+    </script>
+  </body>
+</html>

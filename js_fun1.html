@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Функція weekDay()</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      function weekDay(size, day, color) {
+        // Застосовуємо аргументи функції як inline-стилі
+        document.write(
+          '<p style="font-size:' +
+            size +
+            "px; color:" +
+            color +
+            '; font-weight: bold;">' +
+            day +
+            "</p>"
+        );
+      }
+
+      // --- Демонстрація роботи функції ---
+
+      document.write("<h2>Дні тижня з різними стилями:</h2>");
+
+      weekDay(16, "Понеділок", "grey");
+      weekDay(20, "Вівторок", "blue");
+      weekDay(24, "Середа", "green");
+      weekDay(28, "Четвер", "#FF8C00"); // Помаранчевий
+      weekDay(32, "П'ятниця", "red");
+      weekDay(36, "Субота", "#8B008B"); // Темно-пурпурний
+      weekDay(40, "Неділя", "#DC143C"); // Малиновий
+    </script>
+  </body>
+</html>

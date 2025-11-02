@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Функція користувача</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      p {
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+      function calculateRectangleArea(width, height) {
+        let area = width * height;
+        document.write(
+          "<p>Площа прямокутника " +
+            width +
+            "x" +
+            height +
+            " = <strong>" +
+            area +
+            "</strong></p>"
+        );
+      }
+
+      // --- Звертання до функції з передачею фактичних параметрів ---
+
+      document.write("<h2>Обчислення площі:</h2>");
+
+      calculateRectangleArea(5, 10);
+      calculateRectangleArea(7, 3);
+      calculateRectangleArea(100, 15);
+    </script>
+  </body>
+</html>

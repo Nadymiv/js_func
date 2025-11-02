@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Об'єкт arguments</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        font-size: 1.1em;
+      }
+      h2 {
+        color: #333;
+      }
+      .result {
+        font-weight: bold;
+        color: #005a9c;
+        border-left: 4px solid #005a9c;
+        padding-left: 10px;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      /**
+       * Функція, що об'єднує всі передані їй рядки в один.
+       * Вона використовує 'arguments' для доступу до всіх параметрів.
+       */
+      function joinStrings() {
+        document.write(
+          "<p><i>Виклик функції з " +
+            arguments.length +
+            " аргументами...</i></p>"
+        );
+
+        let fullString = ""; // Початковий порожній рядок
+
+        // Перебираємо всі аргументи, які були передані у функцію
+        for (let i = 0; i < arguments.length; i++) {
+          // arguments[i] - це поточний аргумент
+          fullString += arguments[i];
+
+          // Додаємо пробіл після кожного слова, крім останнього
+          if (i < arguments.length - 1) {
+            fullString += " ";
+          }
+        }
+
+        // Повертаємо зібраний рядок
+        return fullString;
+      }
+
+      // --- Виклики функції ---
+
+      document.write("<h2>Демонстрація об'єднання рядків:</h2>");
+
+      // Виклик з 3-ма аргументами
+      let s1 = joinStrings("Привіт", "це", "JavaScript!");
+      document.write('<p class="result">' + s1 + "</p>");
+
+      // Виклик з 5-ма аргументами
+      let s2 = joinStrings(
+        "Ця",
+        "функція",
+        "приймає",
+        "будь-яку",
+        "кількість."
+      );
+      document.write('<p class="result">' + s2 + "</p>");
+
+      // Виклик з 1-м аргументом
+      let s3 = joinStrings("Один.");
+      document.write('<p class="result">' + s3 + "</p>");
+    </script>
+  </body>
+</html>

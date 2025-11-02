@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Функція як змінна</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      code {
+        background-color: #eee;
+        padding: 3px 5px;
+        border-radius: 4px;
+      }
+      .output {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      .info {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      document.write("<h2>Демонстрація Function Expression:</h2>");
+
+      let a = prompt("Введіть перше число (a):", "10");
+      let b = prompt("Введіть друге число (b):", "5");
+
+      // 1. Оголошуємо змінну 'action' і присвоюємо їй функцію
+      // Це називається Function Expression (Функціональний вираз)
+      let action = function (a, b) {
+        return a + b;
+      };
+
+      // 2. Тепер 'action' - це змінна, яку можна викликати як функцію
+      let result1 = action(10, 5);
+      document.write(
+        "<p class='output'>Результат 1 (Додавання): " + result1 + "</p>"
+      );
+
+      // 3. Ми можемо ПЕРЕПРИСВОЇТИ змінній 'action' нову функцію
+      document.write(
+        "<p class='info'>...переприсвоюємо змінній 'action' нову функцію (множення)...</p>"
+      );
+
+      action = function (a, b) {
+        return a * b;
+      };
+
+      // 4. Викликаємо ту саму змінну 'action' знову, але тепер вона робить іншу річ
+      let result2 = action(10, 5);
+      document.write(
+        "<p class='output'>Результат 2 (Множення): " + result2 + "</p>"
+      );
+    </script>
+  </body>
+</html>

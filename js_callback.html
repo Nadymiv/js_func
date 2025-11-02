@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Функція як аргумент</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      p {
+        font-size: 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      // --- Опис функцій (які будуть колбеками) ---
+
+      function toUpperCase(str) {
+        return str.toUpperCase();
+      }
+
+      function toLowerCase(str) {
+        return str.toLowerCase();
+      }
+
+      /**
+       * Головна функція, яка приймає іншу функцію (formatFunc) як аргумент
+       * @param {string} text - Вхідний текст.
+       * @param {function} formatFunc - Функція (колбек), яку треба застосувати до тексту.
+       */
+      function processText(text, formatFunc) {
+        // 1. Викликаємо передану функцію (formatFunc) з нашим текстом
+        let formattedText = formatFunc(text);
+
+        // 2. Повертаємо фінальний результат
+        return "Результат: " + formattedText;
+      }
+
+      // --- Виклик ---
+
+      let myText = "Це Мій Приклад Тексту";
+
+      document.write("<p>Оригінал: " + myText + "</p>");
+
+      // 1. Викликаємо 'processText', передаючи 'toUpperCase' як другий аргумент
+      let result1 = processText(myText, toUpperCase);
+      document.write("<h2>" + result1 + "</h2>");
+
+      // 2. Викликаємо 'processText', передаючи 'toLowerCase' як другий аргумент
+      let result2 = processText(myText, toLowerCase);
+      document.write("<h2>" + result2 + "</h2>");
+    </script>
+  </body>
+</html>

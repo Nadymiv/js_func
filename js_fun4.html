@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Параметри за замовчуванням</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      /* Стилі для самого боксу будуть задаватися через JS */
+    </style>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      /**
+       * Функція малює прямокутник із заданими розмірами та кольором.
+       * Параметр 'color' має значення за замовчуванням "gray".
+       * @param {number} width - Ширина блоку в пікселях.
+       * @param {number} height - Висота блоку в пікселях.
+       * @param {string} [color="gray"] - Колір фону.
+       */
+      function drawBox(width, height, color = "gray") {
+        document.write(
+          `<div style="
+						width: ${width}px; 
+						height: ${height}px; 
+						background-color: ${color}; 
+						border: 1px solid black; 
+						margin-bottom: 10px;
+					"></div>`
+        );
+      }
+
+      document.write(
+        "<h2>Демонстрація функції з параметрами за замовчуванням:</h2>"
+      );
+
+      // 1. Виклик з усіма параметрами
+      drawBox(100, 50, "red");
+
+      // 2. Виклик БЕЗ параметра 'color'. Буде використано "gray"
+      drawBox(150, 75);
+
+      // 3. Ще один виклик з усіма параметрами
+      drawBox(200, 25, "blue");
+
+      // 4. Ще один виклик з кольором за замовчуванням
+      drawBox(50, 50);
+    </script>
+  </body>
+</html>
